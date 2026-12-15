@@ -156,7 +156,7 @@ function renderStudents(){
 }
 function setStatus(i,status){students[i].status=status;persist();renderStudents()}
 function savePrices(){courses=courses.map((c,i)=>({...c,fee:Math.max(0,Number(document.getElementById("price"+i).value)||0)}));persist();fillSelect();renderStudents();alert("Demo prices saved in this browser.")}
-function exportCSV(){let rows=[["Reference","Name","Phone","Email","Course","Fee","Payment method","Sender","Transaction reference","Status","Date"],...students.map(s=>[s.id,s.name,s.phone,s.email,s.course,s.fee,s.paymentMethod,s.sender,s.reference,s.status,s.date])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="wakeel-ai-academy-registrations.csv";a.click();URL.revokeObjectURL(a.href)}
+function exportCSV(){let rows=[["Reference","Name","Phone","Email","Course","Fee","Payment method","Sender","Transaction reference","Status","Date"],...students.map(s=>[s.id,s.name,s.phone,s.email,s.course,s.fee,s.paymentMethod,s.sender,s.reference,s.status,s.deashboard.sdate])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="wakeel-ai-academy-registrations.csv";a.click();URL.revokeObjectURL(a.href)}
 function clearDemoData(){if(confirm("Delete all demo registrations from this browser?")){students=[];persist();renderStudents()}}
 document.getElementById("year").textContent=new Date().getFullYear();fillSelect();renderCourses();
 </script>
